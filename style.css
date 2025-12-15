@@ -1,0 +1,204 @@
+/* overflow to make it fit to screen */
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* customizable snowflake styling */
+.loader button {
+    width: 20%;
+    height: 100px;
+    position: fixed;
+    left: 50%;
+    top: 45%;
+    transform: translateY(-50%);
+    transform: translateX(-50%);
+    background: center no-repeat #fff;
+    z-index: 9999999999999999999999;
+    
+    outline: none;
+    box-sizing: border-box;
+    border: none;
+    border-radius: .3em;
+    text-transform: uppercase;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, .16), 0 3px 6px rgba(110, 80, 20, .4),
+        inset 0 -2px 5px 1px rgba(139, 66, 8, 1),
+        inset 0 -1px 1px 3px rgba(250, 227, 133, 1);
+    background-image: linear-gradient(160deg, #a54e07, #b47e11, #fef1a2, #bc881b, #a54e07);
+    border: 1px solid #a55d07;
+    color: rgb(120, 50, 5);
+    text-shadow: 0 2px 2px rgba(250, 227, 133, 1);
+    cursor: pointer;
+    transition: all .2s ease-in-out;
+    background-size: 100% 100%;
+    background-position: center;
+}
+
+.golden-btn:focus,
+.golden-btn:hover {
+    background-size: 150% 150%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23),
+        inset 0 -2px 5px 1px #b17d10,
+        inset 0 -1px 1px 3px rgba(250, 227, 133, 1);
+    border: 1px solid rgba(165, 93, 7, .6);
+    color: rgba(120, 50, 5, .8);
+}
+
+.golden-btn:active {
+    box-shadow: 0 3px 6px rgba(0, 0, 0, .16), 0 3px 6px rgba(110, 80, 20, .4),
+        inset 0 -2px 5px 1px #b17d10,
+        inset 0 -1px 1px 3px rgba(250, 227, 133, 1);
+}
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: grid;
+
+    /* 35% | 30% | 35% */
+    grid-template-columns: 35% 30% 35%;
+    /* 75% top | 25% bottom */
+    grid-template-rows: 75% 25%;
+    background: #000;
+}
+
+/* left top image */
+.left-top-loader {
+    grid-column: 1;
+    grid-row: 1;
+    background: url("img/ray_w_camera.png") center / cover no-repeat;
+}
+
+/* left bottom image */
+.left-bottom-loader {
+    grid-column: 1;
+    grid-row: 2;
+    background: url("img/ray_business_card.png") center / cover no-repeat;
+}
+
+/* middle (full height) image */
+.middle-loader {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    background: url("img/christmas_background.png") center / cover no-repeat;
+}
+
+/* right image */
+.right-loader {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    background: url("img/ray_christmas_poster.png") center / cover no-repeat;
+}
+
+
+.song {
+    display: none;
+}
+
+img {
+    width: 100%;
+}
+
+.balloon-border {
+    position: fixed;
+    top: 100%;
+    opacity: 0.5;
+    z-index: 99999999;
+}
+
+.area {
+    text-align: center;
+    font-size: 70px;
+    color: #873260;
+    letter-spacing: -7px;
+    font-weight: 700;
+    text-transform: uppercase;
+    animation: spin 2s ease-out infinite;
+    text-shadow: 0px 0px 5px #fff, 0px 0px 7px #fff;
+}
+
+#nae {
+    text-transform: capitalize;
+}
+
+#confetti {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotateZ(0);
+    }
+
+    25% {
+        transform: rotateZ(10deg);
+    }
+
+    50% {
+        transform: rotateZ(0deg);
+    }
+
+    75% {
+        transform: rotateZ(-10deg);
+    }
+}
+
+.type-wrap {
+    font-size: 25px;
+    color: #873260;
+    font-weight: bold;
+
+}
+
+.cake {
+    transform: translateY(-50%);
+    transform: translateX(-50%);
+    left: 50%;
+    position: relative;
+}
+/* GIF row and column grid setting */
+.gif-grid {
+    display: grid;
+    /* Layout: 1 left column + 4 main columns */
+    grid-template-columns: 15% repeat(5, 1fr);
+    /* Layout: 1 top row + 4 main rows */
+    grid-template-rows: 20vh repeat(4, 1fr);
+    
+    background: white;
+    height: 100vh;
+}
+
+
+/* GIF cell styling */
+.cell {
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    overflow: hidden;
+}
+
+/* Image styling */
+.mainpic {
+    grid-column:  2 / span 5;
+    grid-row: 2 / span 4;
+    background: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), 
+                url("img/rose_bud_motel.png") center / cover no-repeat;
+}
+
+/* for tenor GIFs elements */
+.tenor-gif-embed {
+    width: 100%;
+    max-width: 100%;
+}
+
+.mainpic .container {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
